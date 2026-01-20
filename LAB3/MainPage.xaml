@@ -1,0 +1,74 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="LAB3.MainPage">
+
+    <Grid>
+        <Grid RowDefinitions="Auto, Auto, Auto, *" Padding="10" RowSpacing="10">
+
+            <HorizontalStackLayout Grid.Row="0" Spacing="5" HorizontalOptions="Center">
+                <Button Text="Відкрити" Clicked="OnLoadClicked" BackgroundColor="#2196F3"/>
+                <Button Text="Зберегти" Clicked="OnSaveClicked" BackgroundColor="#4CAF50"/>
+                <Button Text="Додати" Clicked="OnAddClicked" BackgroundColor="#FF9800"/>
+                <Button Text="Редагувати" Clicked="OnEditClicked" BackgroundColor="#FF9800"/>
+                <Button Text="Видалити" Clicked="OnDeleteClicked" BackgroundColor="#F44336"/>
+                <Button Text="?" Clicked="OnAboutClicked" WidthRequest="40"/>
+            </HorizontalStackLayout>
+
+            <Border Grid.Row="1" Stroke="Gray" Padding="5">
+                <HorizontalStackLayout Spacing="5">
+                    <Label Text="Пошук:" VerticalOptions="Center"/>
+                    <Picker x:Name="SearchCriterionPicker" WidthRequest="120" SelectedIndex="0">
+                        <Picker.ItemsSource>
+                            <x:Array Type="{x:Type x:String}">
+                                <x:String>Марка</x:String>
+                                <x:String>Модель</x:String>
+                                <x:String>Рік</x:String>
+                            </x:Array>
+                        </Picker.ItemsSource>
+                    </Picker>
+                    <Entry x:Name="SearchEntry" Placeholder="Введіть текст..." WidthRequest="150"/>
+                    <Button Text="Знайти" Clicked="OnSearchClicked" HeightRequest="40"/>
+                    <Button Text="X" Clicked="OnResetClicked" BackgroundColor="Gray" HeightRequest="40"/>
+                </HorizontalStackLayout>
+            </Border>
+
+            <Grid Grid.Row="2" ColumnDefinitions="*,*,*" BackgroundColor="LightGray" Padding="5">
+                <Label Text="Марка" FontAttributes="Bold"/>
+                <Label Text="Модель" FontAttributes="Bold" Grid.Column="1"/>
+                <Label Text="Рік" FontAttributes="Bold" Grid.Column="2"/>
+            </Grid>
+
+            <CollectionView x:Name="CarsList" Grid.Row="3" SelectionMode="Single">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Grid ColumnDefinitions="*,*,*" Padding="5">
+                            <Label Text="{Binding Brand}"/>
+                            <Label Text="{Binding Model}" Grid.Column="1"/>
+                            <Label Text="{Binding Year}" Grid.Column="2"/>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </Grid>
+
+        <Grid x:Name="EditOverlay" IsVisible="False" BackgroundColor="#AA000000">
+            <Border BackgroundColor="black" VerticalOptions="Center" HorizontalOptions="Center" 
+                    WidthRequest="300" Padding="20" StrokeShape="RoundRectangle 10">
+                <VerticalStackLayout Spacing="10">
+                    <Label Text="Дані автомобіля" FontAttributes="Bold" HorizontalOptions="Center" FontSize="18"/>
+
+                    <Entry x:Name="EntryBrand" Placeholder="Марка (нап. BMW)"/>
+                    <Entry x:Name="EntryModel" Placeholder="Модель (нап. X5)"/>
+                    <Entry x:Name="EntryYear" Placeholder="Рік (нап. 2020)" Keyboard="Numeric"/>
+
+                    <HorizontalStackLayout Spacing="10" HorizontalOptions="Center" Margin="0,10,0,0">
+                        <Button Text="Зберегти" Clicked="OnConfirmSaveClicked" BackgroundColor="#4CAF50"/>
+                        <Button Text="Скасувати" Clicked="OnCancelEditClicked" BackgroundColor="#F44336"/>
+                    </HorizontalStackLayout>
+                </VerticalStackLayout>
+            </Border>
+        </Grid>
+
+    </Grid>
+</ContentPage>
